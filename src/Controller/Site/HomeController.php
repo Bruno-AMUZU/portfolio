@@ -41,7 +41,10 @@ final class HomeController
 
         return View::render('site/home', [
             'title' => t('pages.home'),
-            'description' => $hero['title'],
+            // Titre complet sans le suffixe « · Bruno Amuzu » : le nom et le métier y sont déjà.
+            'fullTitle' => t('seo.homeTitle'),
+            'description' => t('seo.homeDescription'),
+            'person' => true,
             'hero' => $hero,
             'available' => setting('available', '1') === '1',
             'services' => $this->services->all($lang),

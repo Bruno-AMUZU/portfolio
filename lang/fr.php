@@ -230,6 +230,13 @@ return [
     'pages' => [
         'home' => 'Accueil',
     ],
+    // Titres et descriptions pour les moteurs de recherche (Google…).
+    'seo' => [
+        'homeTitle' => 'Bruno Amuzu · Développeur web full-stack (PHP, IA)',
+        'homeDescription' => 'Bruno Amuzu, étudiant développeur web full-stack (PHP, PostgreSQL, JavaScript, IA) en recherche d’un stage ou d’une alternance. Projets et contact.',
+        'aboutDescription' => 'Parcours, compétences et certifications de Bruno Amuzu, étudiant développeur web full-stack en recherche d’un stage ou d’une alternance.',
+        'jobTitle' => 'Développeur web full-stack',
+    ],
     'projects' => [
         'types' => [
             'site' => 'Site',

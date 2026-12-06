@@ -7,7 +7,9 @@
  * @var list<string> $styles feuilles de style propres à la page (facultatif)
  * @var string|null  $description description de la page pour les moteurs de recherche (facultatif)
  * @var string|null  $image       image de partage Open Graph (facultatif)
- * @var string|null  $ogType      'website' (défaut) ou 'article' 
+ * @var string|null  $ogType      'website' (défaut) ou 'article'
+ * @var string|null  $fullTitle   titre complet qui remplace « titre · Bruno Amuzu » (facultatif)
+ * @var bool|null    $person      ajoute la fiche Person (JSON-LD) pour Google (facultatif)
  */
 ?>
 <!DOCTYPE html>
@@ -15,8 +17,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title><?= e($title) ?> · Bruno Amuzu</title>
-    <?= component('seo', ['title' => $title, 'description' => $description ?? null, 'image' => $image ?? null, 'type' => $ogType ?? 'website']) ?>
+    <title><?= e($fullTitle ?? $title . ' · Bruno Amuzu') ?></title>
+    <?= component('seo', ['title' => $fullTitle ?? $title, 'description' => $description ?? null, 'image' => $image ?? null, 'type' => $ogType ?? 'website', 'person' => $person ?? false]) ?>
     <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
     <link rel="icon" href="/assets/img/favicon-32.png" type="image/png" sizes="32x32">
     <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">

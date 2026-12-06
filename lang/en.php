@@ -231,6 +231,13 @@ return [
     'pages' => [
         'home' => 'Home',
     ],
+    // Titles and descriptions for search engines (Google…).
+    'seo' => [
+        'homeTitle' => 'Bruno Amuzu · Full-stack web developer (PHP, AI)',
+        'homeDescription' => 'Bruno Amuzu, full-stack web developer student (PHP, PostgreSQL, JavaScript, AI) looking for an internship or a work-study position. Projects and contact.',
+        'aboutDescription' => 'Background, skills and certifications of Bruno Amuzu, full-stack web developer student looking for an internship or a work-study position.',
+        'jobTitle' => 'Full-stack web developer',
+    ],
     'projects' => [
         'types' => [
             'site' => 'Website',
