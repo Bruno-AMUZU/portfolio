@@ -8,12 +8,15 @@
 # - Garde les 14 dernières sauvegardes. À planifier chaque nuit (cron), puis copier backups/
 #   hors du serveur (autre machine, stockage externe) : une sauvegarde sur le même disque ne protège
 #   pas d'une panne du serveur.
+# - Lisibles par leur propriétaire seulement : elles contiennent les messages des visiteurs.
 set -eu
+umask 077
 
 cd "$(dirname "$0")/.."
 KEEP=14
 DEST="backups/$(date +%Y-%m-%d_%H%M%S)"
 mkdir -p "$DEST"
+chmod 700 backups   # le dossier peut dater d'avant le umask
 
 # Variables DB_* de .env, lues ligne à ligne (le fichier n'est pas exécuté comme un script).
 if [ -f .env ]; then

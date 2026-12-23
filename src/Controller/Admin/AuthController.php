@@ -16,6 +16,10 @@ final class AuthController extends AdminController
     /** 5 essais par adresse et par IP, 20 par IP, sur 15 minutes. */
     private const WINDOW = 900;
 
+    /** 50 essais par heure sur une même adresse, toutes IP confondues (attaque répartie sur plusieurs IP). */
+    private const EMAIL_MAX = 50;
+    private const EMAIL_WINDOW = 3600;
+
     public function __construct(
         private readonly Request $request,
         private readonly Auth $auth,
@@ -45,9 +49,11 @@ final class AuthController extends AdminController
         $email = mb_strtolower((string) $this->request->input('email'));
         $password = (string) ($this->request->all()['password'] ?? ''); // pas de trim : un espace peut faire partie du mot de passe
         $ip = $this->request->ip();
-        $keys = ['login:ip:' . $ip, 'login:pair:' . $ip . ':' . $email];
+        $keys = ['login:ip:' . $ip, 'login:pair:' . $ip . ':' . $email, self::emailKey($email)];
 
-        if ($this->throttle->tooMany($keys[0], 20, self::WINDOW) || $this->throttle->tooMany($keys[1], 5, self::WINDOW)) {
+        if ($this->throttle->tooMany($keys[0], 20, self::WINDOW)
+            || $this->throttle->tooMany($keys[1], 5, self::WINDOW)
+            || $this->throttle->tooMany($keys[2], self::EMAIL_MAX, self::EMAIL_WINDOW)) {
             return $this->fail($email, t('admin.login.throttled'));
         }
 
@@ -72,6 +78,12 @@ final class AuthController extends AdminController
         $this->auth->logout();
 
         return $this->redirect('/admin/connexion');
+    }
+
+    /** Clé du plafond par adresse, remise à zéro par un changement de mot de passe (PasswordResetController). */
+    public static function emailKey(string $email): string
+    {
+        return 'login:email:' . mb_strtolower($email);
     }
 
     private function fail(string $email, string $message): Response

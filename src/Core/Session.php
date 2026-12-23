@@ -52,7 +52,10 @@ final class Session
         $this->start();
         $_SESSION = [];
         session_destroy();
-        setcookie(session_name(), '', ['expires' => time() - 3600, 'path' => '/']);
+        // Mêmes options que le cookie posé par start(), avec une date passée pour l'effacer.
+        $options = session_get_cookie_params();
+        unset($options['lifetime']);
+        setcookie(session_name(), '', ['expires' => time() - 3600, ...$options]);
         $this->started = false;
     }
 

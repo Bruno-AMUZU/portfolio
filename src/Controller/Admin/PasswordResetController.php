@@ -112,6 +112,11 @@ final class PasswordResetController extends AdminController
 
         $this->admins->updatePassword($adminId, $password);
         $this->resets->consume($token);
+        // Si une attaque a bloqué la connexion à ce compte, son propriétaire peut de nouveau entrer.
+        $admin = $this->admins->find($adminId);
+        if ($admin !== null) {
+            $this->throttle->clear(AuthController::emailKey($admin->email));
+        }
         $this->session->flash('notice', t('admin.reset.new.done'));
 
         return $this->redirect('/admin/connexion');
